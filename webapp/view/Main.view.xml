@@ -34,7 +34,6 @@
 							id="fileUploader"
 							name="bomFile"
 							fileType="xlsx,xls"
-							style="Standard"
 							buttonText="Browse File"
 							placeholder="No file selected"
 							change=".onFileChange"
