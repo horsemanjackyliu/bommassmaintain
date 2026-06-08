@@ -4,6 +4,7 @@
 	xmlns="sap.m"
 	xmlns:u="sap.ui.unified"
 	xmlns:t="sap.ui.table"
+	xmlns:trm="sap.ui.table.rowmodes"
 	displayBlock="true">
 
 	<Page title="BOM Mass Upload" showHeader="true">
@@ -11,8 +12,8 @@
 			<Wizard
 				id="bomWizard"
 				finishButtonText="Start Over"
-				complete="onWizardComplete"
-				stepActivate="onAfterStepActivate">
+				complete=".onWizardComplete"
+				stepActivate=".onAfterStepActivate">
 
 				<!-- ═══ STEP 1: UPLOAD ═══ -->
 				<WizardStep
@@ -25,7 +26,7 @@
 							<Button
 								text="Download Template"
 								icon="sap-icon://download"
-								press="onDownloadTemplate"
+								press=".onDownloadTemplate"
 								class="sapUiSmallMarginEnd"/>
 							<Text text="Download the Excel template, fill in your BOM data, then upload it below."/>
 						</HBox>
@@ -36,7 +37,7 @@
 							style="Simple"
 							buttonText="Browse File"
 							placeholder="No file selected"
-							change="onFileChange"
+							change=".onFileChange"
 							width="100%"/>
 						<MessageStrip
 							id="fileValidationMsg"
@@ -65,11 +66,13 @@
 						<t:Table
 							id="previewTable"
 							rows="{/rows}"
-							visibleRowCount="10"
 							selectionMode="None"
 							alternateRowColors="true"
 							rowHighlight="{/_highlight}"
 							width="100%">
+							<t:rowMode>
+								<trm:Fixed rowCount="10"/>
+							</t:rowMode>
 							<t:columns>
 								<t:Column width="4rem"><Label text="Row"/><t:template><Text text="{/_rowNumber}"/></t:template></t:Column>
 								<t:Column width="10rem"><Label text="TechnicalObject"/><t:template><Text text="{/TechnicalObject}"/></t:template></t:Column>
@@ -100,11 +103,11 @@
 								text="Submit to SAP"
 								type="Emphasized"
 								icon="sap-icon://sys-enter-2"
-								press="onSubmit"/>
+								press=".onSubmit"/>
 							<Button
 								text="Start Over"
 								icon="sap-icon://refresh"
-								press="onStartOver"
+								press=".onStartOver"
 								class="sapUiSmallMarginBegin"/>
 						</HBox>
 						<BusyIndicator id="submitBusy" visible="false" size="1rem" class="sapUiSmallMarginBottom"/>
@@ -112,11 +115,13 @@
 						<t:Table
 							id="resultsTable"
 							rows="{/results}"
-							visibleRowCount="5"
 							selectionMode="None"
 							alternateRowColors="true"
 							visible="false"
 							width="100%">
+							<t:rowMode>
+								<trm:Fixed rowCount="5"/>
+							</t:rowMode>
 							<t:columns>
 								<t:Column width="8rem"><Label text="Excel Rows"/><t:template><Text text="{/rowRange}"/></t:template></t:Column>
 								<t:Column width="12rem"><Label text="TechnicalObject"/><t:template><Text text="{/technicalObject}"/></t:template></t:Column>

@@ -1,8 +1,15 @@
 import Main from "com/bommaintain/app/controller/Main.controller";
 
-QUnit.module("Sample Main controller test");
+QUnit.module("Main controller");
 
-QUnit.test("The Main controller class has a sayHello method", function (assert) {
-	// as a very basic test example just check the presence of the "sayHello" method
-	assert.strictEqual(typeof Main.prototype.sayHello, "function");
+QUnit.test("The Main controller has an onInit method", function (assert) {
+	assert.strictEqual(typeof Main.prototype.onInit, "function");
+});
+
+QUnit.test("The Main controller has an onSubmit method", function (assert) {
+	assert.strictEqual(typeof Main.prototype.onSubmit, "function");
+});
+
+QUnit.test("The Main controller has an onStartOver method", function (assert) {
+	assert.strictEqual(typeof Main.prototype.onStartOver, "function");
 });

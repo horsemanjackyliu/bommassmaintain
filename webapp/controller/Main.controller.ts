@@ -8,7 +8,7 @@ import Wizard from "sap/m/Wizard";
 import WizardStep from "sap/m/WizardStep";
 import Table from "sap/ui/table/Table";
 import { FileUploader$ChangeEvent } from "sap/ui/unified/FileUploader";
-import { Wizard$StepActivateEvent } from "sap/m/Wizard";
+import Event from "sap/ui/base/Event";
 
 import BaseController from "./BaseController";
 import { parseWorkbook, groupRows } from "../model/BomParser";
@@ -34,7 +34,7 @@ export default class Main extends BaseController {
 	}
 
 	public async onFileChange(event: FileUploader$ChangeEvent): Promise<void> {
-		const files = event.getParameter("files") as FileList;
+		const files = event.getParameter("files") as unknown as FileList;
 		const file = files?.[0];
 		const step1 = this.byId("step1") as WizardStep;
 		const fileMsg = this.byId("fileValidationMsg") as MessageStrip;
@@ -79,8 +79,12 @@ export default class Main extends BaseController {
 		}
 	}
 
-	public onAfterStepActivate(event: Wizard$StepActivateEvent): void {
-		const step = event.getParameter("step") as WizardStep;
+	public onAfterStepActivate(event: Event): void {
+		// stepActivate fires with index (1-based) parameter
+		const index = (event as Event & { getParameter(n: string): unknown }).getParameter("index") as number;
+		const wizard = this.byId("bomWizard") as Wizard;
+		const steps = wizard.getSteps();
+		const step = steps[index - 1]; // index is 1-based
 		if (step.getId() === this.createId("step2")) {
 			this._renderValidationState();
 		}
@@ -193,7 +197,7 @@ export default class Main extends BaseController {
 
 		const wizard = this.byId("bomWizard") as Wizard;
 		const step1 = this.byId("step1") as WizardStep;
-		wizard.discardProgress(step1);
+		wizard.discardProgress(step1, false);
 		step1.setValidated(false);
 
 		(this.byId("fileValidationMsg") as MessageStrip).setVisible(false);
