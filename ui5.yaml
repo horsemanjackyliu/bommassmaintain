@@ -31,7 +31,7 @@ server:
       afterMiddleware: compression
       mountPath: /sap
       configuration:
-        baseUri: "http://your-s4hana-host:port"
+        baseUri: "https://my300047-api.s4hana.ondemand.com:443"
         username: "${env.S4_USER}"
         password: "${env.S4_PASSWORD}"
     - name: ui5-middleware-livereload
