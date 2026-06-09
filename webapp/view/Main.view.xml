@@ -67,23 +67,23 @@
 							rows="{/rows}"
 							selectionMode="None"
 							alternateRowColors="true"
-							rowHighlight="{/_highlight}"
+							rowHighlight="{_highlight}"
 							width="100%">
 							<t:rowMode>
 								<trm:Fixed rowCount="10"/>
 							</t:rowMode>
 							<t:columns>
-								<t:Column width="4rem"><Label text="Row"/><t:template><Text text="{/_rowNumber}"/></t:template></t:Column>
-								<t:Column width="10rem"><Label text="TechnicalObject"/><t:template><Text text="{/TechnicalObject}"/></t:template></t:Column>
-								<t:Column width="6rem"><Label text="Plant"/><t:template><Text text="{/Plant}"/></t:template></t:Column>
-								<t:Column width="6rem"><Label text="BOMCategory"/><t:template><Text text="{/BOMCategory}"/></t:template></t:Column>
-								<t:Column width="6rem"><Label text="BOMUsage"/><t:template><Text text="{/BOMUsage}"/></t:template></t:Column>
-								<t:Column width="8rem"><Label text="ValidFrom"/><t:template><Text text="{/ValidFrom}"/></t:template></t:Column>
-								<t:Column width="10rem"><Label text="Component"/><t:template><Text text="{/Component}"/></t:template></t:Column>
-								<t:Column width="6rem"><Label text="Quantity"/><t:template><Text text="{/Quantity}"/></t:template></t:Column>
-								<t:Column width="5rem"><Label text="Unit"/><t:template><Text text="{/Unit}"/></t:template></t:Column>
-								<t:Column width="8rem"><Label text="ItemCategory"/><t:template><Text text="{/ItemCategory}"/></t:template></t:Column>
-								<t:Column><Label text="ItemDescription"/><t:template><Text text="{/ItemDescription}"/></t:template></t:Column>
+								<t:Column width="4rem"><Label text="Row"/><t:template><Text text="{_rowNumber}"/></t:template></t:Column>
+								<t:Column width="10rem"><Label text="TechnicalObject"/><t:template><Text text="{TechnicalObject}"/></t:template></t:Column>
+								<t:Column width="6rem"><Label text="Plant"/><t:template><Text text="{Plant}"/></t:template></t:Column>
+								<t:Column width="6rem"><Label text="BOMCategory"/><t:template><Text text="{BOMCategory}"/></t:template></t:Column>
+								<t:Column width="6rem"><Label text="BOMUsage"/><t:template><Text text="{BOMUsage}"/></t:template></t:Column>
+								<t:Column width="8rem"><Label text="ValidFrom"/><t:template><Text text="{ValidFrom}"/></t:template></t:Column>
+								<t:Column width="10rem"><Label text="Component"/><t:template><Text text="{Component}"/></t:template></t:Column>
+								<t:Column width="6rem"><Label text="Quantity"/><t:template><Text text="{Quantity}"/></t:template></t:Column>
+								<t:Column width="5rem"><Label text="Unit"/><t:template><Text text="{Unit}"/></t:template></t:Column>
+								<t:Column width="8rem"><Label text="ItemCategory"/><t:template><Text text="{ItemCategory}"/></t:template></t:Column>
+								<t:Column><Label text="ItemDescription"/><t:template><Text text="{ItemDescription}"/></t:template></t:Column>
 							</t:columns>
 						</t:Table>
 					</VBox>
@@ -122,11 +122,11 @@
 								<trm:Fixed rowCount="5"/>
 							</t:rowMode>
 							<t:columns>
-								<t:Column width="8rem"><Label text="Excel Rows"/><t:template><Text text="{/rowRange}"/></t:template></t:Column>
-								<t:Column width="12rem"><Label text="TechnicalObject"/><t:template><Text text="{/technicalObject}"/></t:template></t:Column>
-								<t:Column width="6rem"><Label text="Plant"/><t:template><Text text="{/plant}"/></t:template></t:Column>
-								<t:Column width="6rem"><Label text="Status"/><t:template><ObjectStatus text="{/statusText}" state="{/statusState}"/></t:template></t:Column>
-								<t:Column><Label text="Message"/><t:template><Text text="{/message}"/></t:template></t:Column>
+								<t:Column width="8rem"><Label text="Excel Rows"/><t:template><Text text="{rowRange}"/></t:template></t:Column>
+								<t:Column width="12rem"><Label text="TechnicalObject"/><t:template><Text text="{technicalObject}"/></t:template></t:Column>
+								<t:Column width="6rem"><Label text="Plant"/><t:template><Text text="{plant}"/></t:template></t:Column>
+								<t:Column width="6rem"><Label text="Status"/><t:template><ObjectStatus text="{statusText}" state="{statusState}"/></t:template></t:Column>
+								<t:Column><Label text="Message"/><t:template><Text text="{message}"/></t:template></t:Column>
 							</t:columns>
 						</t:Table>
 					</VBox>
